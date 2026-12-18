@@ -1,0 +1,12 @@
+﻿@page
+@model VoltixStore.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Erişim Engellendi";
+}
+
+<div class="alert alert-danger mt-5 text-center shadow-sm">
+    <h3 class="alert-heading">Yetkisiz Erişim!</h3>
+    <p>Bu sayfayı görüntülemek için yönetici (Admin) yetkisine sahip olmanız gerekmektedir.</p>
+    <hr />
+    <a asp-page="/Index" class="btn btn-dark">Anasayfaya Dön</a>
+</div>

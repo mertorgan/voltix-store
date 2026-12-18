@@ -1,0 +1,56 @@
+﻿@page
+@model VoltixStore.Pages.Orders.CheckoutModel
+@{
+    ViewData["Title"] = "Siparişi Tamamla";
+}
+
+<h2 class="fw-bold mb-4">Sipariş Onayı</h2>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Teslimat Bilgileri</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="ShippingAddress" class="form-label fw-semibold">Teslimat Adresi</label>
+                        <textarea asp-for="ShippingAddress" class="form-control" rows="4" placeholder="Açık adresinizi giriniz..."></textarea>
+                        <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-lg w-100">Siparişi Onayla ve Tamamla</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">Sepet İçeriği</h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in Model.CartItems)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-semibold">@item.ProductName</div>
+                            <small class="text-muted">@item.Quantity adet x @item.Price.ToString("C2")</small>
+                        </div>
+                        <span class="fw-bold">@item.Total.ToString("C2")</span>
+                    </li>
+                }
+                <li class="list-group-item d-flex justify-content-between bg-light fs-5 fw-bold">
+                    <span>Toplam Tutar:</span>
+                    <span class="text-primary">@Model.GrandTotal.ToString("C2")</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

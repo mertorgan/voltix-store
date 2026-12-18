@@ -1,0 +1,54 @@
+﻿@page "{id:int}"
+@model VoltixStore.Pages.Orders.DetailsModel
+@{
+    ViewData["Title"] = $"Sipariş #{Model.Order.Id}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold">Sipariş Detayı (#@Model.Order.Id)</h2>
+    <a asp-page="/Orders/Index" class="btn btn-outline-secondary btn-sm">&larr; Siparişlerime Dön</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4"><strong>Sipariş Tarihi:</strong> @Model.Order.OrderDate.ToString("dd.MM.yyyy HH:mm")</div>
+            <div class="col-md-4"><strong>Durum:</strong> <span class="badge bg-success">@Model.Order.Status</span></div>
+            <div class="col-md-4"><strong>Toplam Tutar:</strong> <span class="text-primary fw-bold">@Model.Order.TotalAmount.ToString("C2")</span></div>
+        </div>
+        <hr />
+        <div><strong>Teslimat Adresi:</strong> @Model.Order.ShippingAddress</div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Satın Alınan Ürünler</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Ürün</th>
+                    <th>Birim Fiyat</th>
+                    <th>Adet</th>
+                    <th>Ara Toplam</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Order.OrderDetails != null)
+                {
+                    foreach (var detail in Model.Order.OrderDetails)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@detail.Product?.Name</td>
+                            <td>@detail.UnitPrice.ToString("C2")</td>
+                            <td>@detail.Quantity</td>
+                            <td class="fw-bold">@((detail.UnitPrice * detail.Quantity).ToString("C2"))</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

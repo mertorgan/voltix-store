@@ -1,0 +1,102 @@
+﻿@page
+@model VoltixStore.Pages.Cart.IndexModel
+@{
+    ViewData["Title"] = "Alışveriş Sepetim";
+}
+
+<h2 class="fw-bold mb-4"><i class="bi bi-cart3"></i> Alışveriş Sepetim</h2>
+
+@if (!Model.CartItems.Any())
+{
+    <div class="alert alert-info shadow-sm">
+        Sepetinizde henüz ürün bulunmamaktadır. <a asp-page="/Products/Index" class="alert-link">Alışverişe başlamak için tıklayın.</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Ürün</th>
+                                <th>Birim Fiyat</th>
+                                <th class="text-center">Adet</th>
+                                <th>Toplam</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.CartItems)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://via.placeholder.com/80?text=Urun" : item.ImageUrl)" style="width: 60px; height: 60px; object-fit: cover;" class="rounded border" alt="@item.ProductName" />
+                                            <a asp-page="/Products/Details" asp-route-id="@item.ProductId" class="fw-semibold text-decoration-none text-dark">@item.ProductName</a>
+                                        </div>
+                                    </td>
+                                    <td>@item.Price.ToString("C2")</td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <form method="post" asp-page-handler="Decrease" class="d-inline">
+                                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                                <button type="submit" class="btn btn-outline-secondary">-</button>
+                                            </form>
+                                            <span class="btn btn-light disabled fw-bold text-dark">@item.Quantity</span>
+                                            <form method="post" asp-page-handler="Increase" class="d-inline">
+                                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                                <button type="submit" class="btn btn-outline-secondary">+</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">@item.Total.ToString("C2")</td>
+                                    <td class="text-end">
+                                        <form method="post" asp-page-handler="Remove">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Sipariş Özeti</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Toplam Ürün Adedi:</span>
+                        <strong>@Model.TotalQuantity adet</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Ara Toplam:</span>
+                        <strong>@Model.GrandTotal.ToString("C2")</strong>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between fs-5 fw-bold text-primary mb-4">
+                        <span>Genel Toplam:</span>
+                        <span>@Model.GrandTotal.ToString("C2")</span>
+                    </div>
+
+                    <a asp-page="/Orders/Checkout" class="btn btn-success w-100 fw-semibold">
+                        Siparişi Tamamla <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a asp-page="/Products/Index" class="btn btn-outline-secondary w-100 mt-2 btn-sm">
+                        Alışverişe Devam Et
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
